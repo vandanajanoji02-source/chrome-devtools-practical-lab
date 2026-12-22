@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="A practical, beginner-friendly learning lab for Chrome DevTools and essential developer tools.">
+  <title>DevTools Lab — Learn by exploring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="DevTools Lab home" data-page-link="dashboard">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-copy"><strong>DevTools</strong><small>Practical Lab</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-page-link="dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+        <div class="sidebar-label nav-section-label">CHROME DEVTOOLS</div>
+        <a class="nav-link" href="#elements" data-page-link="elements"><span class="nav-icon">◇</span>Elements</a>
+        <a class="nav-link" href="#console" data-page-link="console"><span class="nav-icon">›_</span>Console</a>
+        <a class="nav-link" href="#sources" data-page-link="sources"><span class="nav-icon">⌘</span>Sources</a>
+        <a class="nav-link" href="#network" data-page-link="network"><span class="nav-icon">↗</span>Network</a>
+        <a class="nav-link" href="#performance" data-page-link="performance"><span class="nav-icon">◷</span>Performance</a>
+        <a class="nav-link" href="#memory" data-page-link="memory"><span class="nav-icon">▤</span>Memory</a>
+        <a class="nav-link" href="#application" data-page-link="application"><span class="nav-icon">▣</span>Application</a>
+        <a class="nav-link" href="#security" data-page-link="security"><span class="nav-icon">♢</span>Security</a>
+        <a class="nav-link" href="#lighthouse" data-page-link="lighthouse"><span class="nav-icon">✧</span>Lighthouse</a>
+        <div class="sidebar-label nav-section-label">YOUR WORK</div>
+        <a class="nav-link" href="#tasks" data-page-link="tasks"><span class="nav-icon">☑</span>Practical tasks<span class="nav-count" id="sidebar-task-count">0/8</span></a>
+        <a class="nav-link" href="#documentation" data-page-link="documentation"><span class="nav-icon">▧</span>Documentation</a>
+        <a class="nav-link" href="#other-tools" data-page-link="other-tools"><span class="nav-icon">⊞</span>Other tools</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar">DL</div>
+        <div><strong>Learning workspace</strong><small>Progress saved on this device</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong id="current-page-name">Dashboard</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Learning mode</span><span class="topbar-divider"></span><span id="today-label"></span></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-section active" id="page-dashboard" data-page="dashboard">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR DEVELOPER TOOLKIT</p><h1>Learn by exploring<span class="title-period">.</span></h1><p class="page-intro">A hands-on workspace to understand what happens under the hood of the web.</p></div>
+            <button class="button button-primary" type="button" data-go="elements"><span>Start exploring</span><span aria-hidden="true">→</span></button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">⌘</span><span class="stat-trend">LEARNING PATH</span></div><strong class="stat-number">9</strong><span class="stat-caption">DevTools modules</span><div class="stat-foot">Explore at your own pace</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-trend">YOUR PROGRESS</span></div><strong class="stat-number" id="completed-stat">0 <small>/ 8</small></strong><span class="stat-caption">Tasks completed</span><div class="mini-progress"><span id="task-progress-bar"></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon violet">↗</span><span class="stat-trend">LIVE PRACTICE</span></div><strong class="stat-number">5</strong><span class="stat-caption">API request examples</span><div class="stat-foot">Powered by JSONPlaceholder</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel progress-panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Learning progress</h2></div><span class="progress-label" id="progress-label">0% complete</span></div>
+              <div class="progress-track"><span id="main-progress-bar"></span></div>
+              <div class="progress-summary"><span><strong id="progress-done">0</strong> tasks done</span><span>8 practical tasks</span></div>
+              <div class="next-step"><span class="next-step-icon">✦</span><div><strong>Your next step</strong><p>Inspect a page and see how its structure comes together.</p></div><button class="text-button" type="button" data-go="elements">Go to Elements <span>→</span></button></div>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-heading"><div><p class="eyebrow">PICK UP A TOOL</p><h2>Quick access</h2></div><span class="subtle-icon">⌘</span></div>
+              <div class="quick-links">
+                <button class="quick-link" type="button" data-go="network"><span class="quick-icon q-blue">↗</span><span><strong>Explore Network</strong><small>Inspect real API requests</small></span><span class="quick-arrow">→</span></button>
+                <button class="quick-link" type="button" data-go="sources"><span class="quick-icon q-orange">⌘</span><span><strong>Try the debugger</strong><small>Step through JavaScript</small></span><span class="quick-arrow">→</span></button>
+                <button class="quick-link" type="button" data-go="tasks"><span class="quick-icon q-green">☑</span><span><strong>View practical tasks</strong><small>Put your skills into practice</small></span><span class="quick-arrow">→</span></button>
+              </div>
+            </article>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">THE TOOLBOX</p><h2>Explore the modules</h2></div><span class="section-note">Select a module to start learning</span></div>
+          <div class="module-grid">
+            <button class="module-card" type="button" data-go="elements"><span class="module-icon mod-blue">◇</span><strong>Elements</strong><small>Inspect HTML &amp; CSS</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="console"><span class="module-icon mod-purple">›_</span><strong>Console</strong><small>Run JavaScript</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="sources"><span class="module-icon mod-orange">⌘</span><strong>Sources</strong><small>Debug with breakpoints</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="network"><span class="module-icon mod-green">↗</span><strong>Network</strong><small>Inspect API requests</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="performance"><span class="module-icon mod-yellow">◷</span><strong>Performance</strong><small>Find slowdowns</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="memory"><span class="module-icon mod-pink">▤</span><strong>Memory</strong><small>Understand the heap</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="application"><span class="module-icon mod-teal">▣</span><strong>Application</strong><small>Explore browser storage</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="security"><span class="module-icon mod-red">♢</span><strong>Security</strong><small>Understand HTTPS</small><span class="module-arrow">↗</span></button>
+            <button class="module-card" type="button" data-go="lighthouse"><span class="module-icon mod-violet">✧</span><strong>Lighthouse</strong><small>Audit your website</small><span class="module-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-elements" data-page="elements">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / INSPECT</p><h1>Elements<span class="title-period">.</span></h1><p class="page-intro">Explore the DOM, inspect HTML, and experiment with styles—without changing the original source.</p></div>
+          <div class="lesson-grid">
+            <article class="panel lesson-card"><span class="lesson-number">01 / THE DOM</span><h2>HTML becomes a tree</h2><p>The Elements panel shows the browser's live <strong>Document Object Model (DOM)</strong>. Expand nodes, select an element, and edit its markup to see the page update instantly.</p><div class="code-block"><span class="code-muted">&lt;body&gt;</span><br>&nbsp;&nbsp;<span class="code-tag">&lt;h1&gt;</span>Hello, web!<span class="code-tag">&lt;/h1&gt;</span><br>&nbsp;&nbsp;<span class="code-tag">&lt;p class="intro"&gt;</span>Inspect me<span class="code-tag">&lt;/p&gt;</span><br><span class="code-muted">&lt;/body&gt;</span></div></article>
+            <article class="panel lesson-card"><span class="lesson-number">02 / CSS STYLES</span><h2>Try a style change</h2><p>In DevTools, select an element and toggle or edit a declaration in the Styles pane. Use this live preview to try the same idea.</p><div class="element-preview" id="element-preview"><span class="preview-tag">&lt;h2&gt;</span><h3 id="preview-heading">A little style goes a long way</h3><p>This preview represents a selected DOM element.</p><span class="preview-tag">&lt;/h2&gt;</span></div><div class="button-row"><button class="button button-primary" id="style-toggle" type="button">Change selected styles</button><button class="button button-secondary" id="text-toggle" type="button">Edit text</button></div></article>
+          </div>
+          <article class="panel tip-panel"><span class="tip-icon">⌕</span><div><strong>Try it in your browser</strong><p>Open any page, right-click an element, and choose <strong>Inspect</strong>. In Elements, double-click text to edit it or add a CSS declaration in the Styles pane. Refresh to undo your experiments.</p></div></article>
+        </section>
+
+        <section class="page-section" id="page-console" data-page="console">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / EXECUTE</p><h1>Console<span class="title-period">.</span></h1><p class="page-intro">Run JavaScript snippets, inspect output, and learn to read the messages your browser gives you.</p></div>
+          <div class="lesson-grid console-grid">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TRY THE EXAMPLES</p><h2>Console methods</h2></div><span class="console-live"><i></i> Ready</span></div><p class="body-copy">Each button runs the matching JavaScript method and displays its output below.</p><div class="button-row wrap"><button class="button button-secondary" type="button" data-console="log">Run console.log()</button><button class="button button-secondary" type="button" data-console="warn">Run console.warn()</button><button class="button button-secondary" type="button" data-console="error">Run console.error()</button><button class="button button-secondary" type="button" data-console="clear">Clear output</button></div><div class="console-output" id="console-output" aria-live="polite"><div class="console-placeholder">Your console output will appear here...</div></div></article>
+            <article class="panel"><p class="eyebrow">DEBUG THE BUG</p><h2>Find and fix an error</h2><p class="body-copy">This function references <code>userNmae</code> (a typo). The corrected version uses <code>userName</code>.</p><div class="code-block"><span class="code-keyword">const</span> userName = <span class="code-string">"Sam"</span>;<br><span class="code-keyword">const</span> greeting = <span class="code-string">`Hello, ${userNmae}!`</span>;<br><span class="code-muted">// ReferenceError: userNmae is not defined</span></div><div class="button-row"><button class="button button-secondary" id="run-bug" type="button">Run buggy example</button><button class="button button-primary" id="fix-bug" type="button">Run fixed version</button></div><div class="feedback-box" id="bug-feedback" aria-live="polite">Choose an example to see what the console reports.</div></article>
+          </div>
+          <article class="panel tip-panel"><span class="tip-icon">⌨</span><div><strong>Open the real Console</strong><p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> on Windows/Linux or <kbd>⌘</kbd> + <kbd>Option</kbd> + <kbd>J</kbd> on Mac. Start with a simple expression such as <code>2 + 2</code>.</p></div></article>
+        </section>
+
+        <section class="page-section" id="page-sources" data-page="sources">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / DEBUG</p><h1>Sources<span class="title-period">.</span></h1><p class="page-intro">Pause code at the right moment, inspect values, and follow the call stack to find a bug.</p></div>
+          <div class="lesson-grid">
+            <article class="panel"><p class="eyebrow">A DEBUGGING WALKTHROUGH</p><h2>Step through a function</h2><p class="body-copy">This example calculates a discounted price. Step through each line and watch how the value changes.</p><div class="debugger-window"><div class="debugger-bar"><span class="window-dots">● ● ●</span><span>discount.js</span><span class="breakpoint-label">● Breakpoint: line 3</span></div><div class="debug-code" id="debug-code"><div class="debug-line" data-line="1"><span>1</span><code>function getDiscount(price, rate) {</code></div><div class="debug-line" data-line="2"><span>2</span><code>  const discount = price * rate;</code></div><div class="debug-line" data-line="3"><span>3</span><code>  return price - discount;</code></div><div class="debug-line" data-line="4"><span>4</span><code>}</code></div><div class="debug-line" data-line="5"><span>5</span><code>getDiscount(80, 0.25);</code></div></div><div class="debugger-controls"><button class="button button-primary button-small" id="debug-step" type="button">Start debugging</button><button class="button button-secondary button-small" id="debug-reset" type="button">Reset</button><span id="debug-status" aria-live="polite">Paused at line 3</span></div><div class="debug-state"><span>WATCH · discount</span><strong id="watch-value">—</strong><span>CALL STACK · getDiscount</span></div></div><p class="small-note">The walkthrough is a simulation. In Chrome, click a line number in Sources to set a real breakpoint.</p></article>
+            <article class="panel"><p class="eyebrow">DEBUGGER ESSENTIALS</p><h2>What to look for</h2><div class="concept-list"><div><span class="concept-marker">1</span><section><strong>Breakpoints</strong><p>Pause execution on a line so you can examine the program before it continues.</p></section></div><div><span class="concept-marker">2</span><section><strong>Step controls</strong><p>Step over a line, step into a function, or resume execution to follow the flow.</p></section></div><div><span class="concept-marker">3</span><section><strong>Call stack</strong><p>See which functions led to the current line and move between stack frames.</p></section></div><div><span class="concept-marker">4</span><section><strong>Watch expressions</strong><p>Track a variable or expression as you step through your code.</p></section></div></div></article>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-network" data-page="network">
+          <div class="page-title-block page-title-row"><div><p class="eyebrow">CHROME DEVTOOLS / REQUESTS</p><h1>Network<span class="title-period">.</span></h1><p class="page-intro">Make real REST API requests and inspect their method, response status, and JSON data.</p></div><button class="button button-primary" id="load-requests" type="button"><span>↻</span> Load 5 requests</button></div>
+          <div class="network-summary"><span class="status-dot"></span><span id="network-status" aria-live="polite">Ready to fetch live data from JSONPlaceholder</span><span class="request-count" id="request-count">0 requests</span></div>
+          <div class="request-list" id="request-list" aria-live="polite"></div>
+          <article class="panel tip-panel"><span class="tip-icon">↗</span><div><strong>Explore these requests in Chrome</strong><p>Open DevTools → Network, select <strong>Fetch/XHR</strong>, then reload a page. Select a request to inspect its headers, preview, response, and timing. This lab calls the public JSONPlaceholder API; network access is required.</p></div></article>
+        </section>
+
+        <section class="page-section" id="page-performance" data-page="performance">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / MEASURE</p><h1>Performance<span class="title-period">.</span></h1><p class="page-intro">Measure responsiveness, understand rendering work, and find expensive operations before optimizing.</p></div>
+          <div class="lesson-grid">
+            <article class="panel"><p class="eyebrow">TRY A SMALL WORKLOAD</p><h2>Measure CPU work</h2><p class="body-copy">This demo counts prime numbers synchronously. A larger limit takes longer and can block the main thread—keep the limit reasonable.</p><label class="field-label" for="cpu-limit">Check numbers up to</label><div class="input-button-row"><input id="cpu-limit" type="number" min="1000" max="2000000" step="1000" value="300000"><button class="button button-primary" id="run-cpu" type="button">Run workload</button></div><div class="metric-result" id="cpu-result" aria-live="polite">Run the workload to measure elapsed time.</div></article>
+            <article class="panel"><p class="eyebrow">WHAT THE BROWSER DOES</p><h2>Rendering &amp; bottlenecks</h2><div class="concept-list compact"><div><span class="concept-marker">1</span><section><strong>JavaScript</strong><p>Long main-thread tasks delay input and painting.</p></section></div><div><span class="concept-marker">2</span><section><strong>Style &amp; layout</strong><p>DOM and CSS changes may trigger recalculation and layout.</p></section></div><div><span class="concept-marker">3</span><section><strong>Paint &amp; composite</strong><p>The browser draws pixels and assembles layers for the screen.</p></section></div></div></article>
+          </div>
+          <article class="panel steps-panel"><p class="eyebrow">RECORD A PERFORMANCE TRACE</p><h2>See what your page is doing</h2><ol class="steps-list"><li>Open DevTools and choose the <strong>Performance</strong> tab.</li><li>Select <strong>Record</strong>, interact with the page, then stop recording.</li><li>Inspect the Main track, long tasks, layout events, and screenshots.</li><li>Repeat after a change to compare the results.</li></ol><p class="small-note">Profiling adds overhead. Use representative interactions and compare relative results rather than treating one number as an absolute benchmark.</p></article>
+        </section>
+
+        <section class="page-section" id="page-memory" data-page="memory">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / RETAIN</p><h1>Memory<span class="title-period">.</span></h1><p class="page-intro">Learn how JavaScript objects live in memory and how to spot objects that are retained longer than intended.</p></div>
+          <div class="lesson-grid">
+            <article class="panel"><p class="eyebrow">CONTROLLED RETENTION DEMO</p><h2>Retain and release objects</h2><p class="body-copy">Add small sample objects to this array, then release them. A growing retained-object count can be a clue to investigate—not proof of a leak on its own.</p><div class="memory-meter"><div class="memory-meter-head"><span>Retained demo objects</span><strong id="memory-count">0</strong></div><div class="progress-track"><span id="memory-bar"></span></div><small>Demo only · objects are released when you clear them</small></div><div class="button-row"><button class="button button-primary" id="allocate-memory" type="button">Retain 100 objects</button><button class="button button-secondary" id="clear-memory" type="button">Release objects</button></div></article>
+            <article class="panel"><p class="eyebrow">PROFILE WITH DEVTOOLS</p><h2>Heap snapshots</h2><div class="concept-list"><div><span class="concept-marker">1</span><section><strong>Take a baseline</strong><p>Open Memory and capture a heap snapshot before reproducing a suspected issue.</p></section></div><div><span class="concept-marker">2</span><section><strong>Reproduce the behavior</strong><p>Repeat the same action, then capture another snapshot for comparison.</p></section></div><div><span class="concept-marker">3</span><section><strong>Inspect retainers</strong><p>Compare object counts and follow retaining paths to understand why objects remain reachable.</p></section></div></div></article>
+          </div>
+          <article class="panel tip-panel"><span class="tip-icon">!</span><div><strong>Common leak patterns</strong><p>Detached DOM nodes, forgotten event listeners, unbounded caches, and timers that are never cleared can keep objects reachable. Confirm a leak by taking repeatable snapshots—not from a single heap size.</p></div></article>
+        </section>
+
+        <section class="page-section" id="page-application" data-page="application">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / PERSIST</p><h1>Application<span class="title-period">.</span></h1><p class="page-intro">Try browser storage and learn where DevTools helps you inspect client-side data.</p></div>
+          <div class="lesson-grid">
+            <article class="panel"><p class="eyebrow">LOCAL STORAGE</p><h2>Keep a note on this device</h2><p class="body-copy">Local Storage persists across browser sessions for this origin. Don't store passwords or sensitive data here.</p><label class="field-label" for="storage-note">Your saved note</label><div class="input-button-row"><input id="storage-note" type="text" maxlength="120" placeholder="Write a short note"><button class="button button-primary" id="save-local" type="button">Save</button></div><div class="storage-feedback" id="local-feedback" aria-live="polite"></div></article>
+            <article class="panel"><p class="eyebrow">SESSION STORAGE</p><h2>Keep a tab-only note</h2><p class="body-copy">Session Storage is scoped to the current tab and is cleared when that tab's session ends.</p><label class="field-label" for="session-note">Your tab note</label><div class="input-button-row"><input id="session-note" type="text" maxlength="120" placeholder="A note for this tab"><button class="button button-primary" id="save-session" type="button">Save</button></div><div class="storage-feedback" id="session-feedback" aria-live="polite"></div></article>
+            <article class="panel"><p class="eyebrow">COOKIES</p><h2>Set a learning cookie</h2><p class="body-copy">Cookies are sent with matching HTTP requests. This demo cookie is non-sensitive, same-site, and expires when the browser session ends.</p><div class="button-row"><button class="button button-primary" id="set-cookie" type="button">Set demo cookie</button><button class="button button-secondary" id="read-cookie" type="button">Read cookie</button><button class="button button-secondary" id="clear-cookie" type="button">Clear cookie</button></div><div class="storage-feedback" id="cookie-feedback" aria-live="polite"></div></article>
+            <article class="panel"><p class="eyebrow">OTHER BROWSER DATA</p><h2>IndexedDB &amp; cache</h2><div class="concept-list compact"><div><span class="concept-marker">IDB</span><section><strong>IndexedDB</strong><p>A structured, asynchronous database for larger client-side data. Inspect its databases and object stores in Application → IndexedDB.</p></section></div><div><span class="concept-marker">↻</span><section><strong>Cache Storage</strong><p>Service workers can store request/response pairs for offline and faster experiences. Inspect entries in Application → Cache Storage.</p></section></div></div></article>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-security" data-page="security">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / PROTECT</p><h1>Security<span class="title-period">.</span></h1><p class="page-intro">Understand secure connections, certificate identity, and warnings that can expose users to risk.</p></div>
+          <div class="lesson-grid">
+            <article class="panel security-feature"><div class="security-lock">♢</div><p class="eyebrow">SECURE CONNECTIONS</p><h2>HTTPS &amp; TLS</h2><p>HTTPS uses TLS to encrypt data in transit and help verify the server's identity. It makes interception and tampering harder, but doesn't guarantee a website itself is trustworthy.</p><div class="security-pills"><span>Encrypted in transit</span><span>Certificate checked</span><span>Integrity protected</span></div></article>
+            <article class="panel"><p class="eyebrow">KNOW THE WARNINGS</p><h2>Things to investigate</h2><div class="concept-list"><div><span class="concept-marker warning-marker">!</span><section><strong>Certificate problems</strong><p>Expired, untrusted, or hostname-mismatched certificates can prevent a browser from verifying a site's identity.</p></section></div><div><span class="concept-marker warning-marker">!</span><section><strong>Mixed content</strong><p>An HTTPS page loading insecure HTTP resources may expose parts of the experience to interception. Browsers block or warn about some requests.</p></section></div><div><span class="concept-marker">✓</span><section><strong>Use the Security panel</strong><p>Inspect the page's origin, certificate details, and any insecure origins or resources reported by DevTools.</p></section></div></div></article>
+          </div>
+          <article class="panel tip-panel"><span class="tip-icon">i</span><div><strong>A lock is not an endorsement</strong><p>HTTPS protects the connection to the stated domain. Always assess the site's identity and content separately; never ignore certificate warnings for a site handling sensitive information.</p></div></article>
+        </section>
+
+        <section class="page-section" id="page-lighthouse" data-page="lighthouse">
+          <div class="page-title-block"><p class="eyebrow">CHROME DEVTOOLS / AUDIT</p><h1>Lighthouse<span class="title-period">.</span></h1><p class="page-intro">Run an audit to get actionable signals about quality—not a pass/fail verdict on your whole website.</p></div>
+          <div class="audit-grid">
+            <article class="panel audit-card"><span class="audit-icon audit-perf">◷</span><h2>Performance</h2><p>Loading speed, responsiveness, and visual stability metrics.</p></article>
+            <article class="panel audit-card"><span class="audit-icon audit-a11y">◉</span><h2>Accessibility</h2><p>Automated checks for common accessibility barriers and markup.</p></article>
+            <article class="panel audit-card"><span class="audit-icon audit-seo">⌕</span><h2>SEO</h2><p>Checks for discoverability basics such as titles and crawlability.</p></article>
+            <article class="panel audit-card"><span class="audit-icon audit-best">✧</span><h2>Best Practices</h2><p>Checks for common security, browser, and web development practices.</p></article>
+          </div>
+          <article class="panel steps-panel"><p class="eyebrow">RUN YOUR FIRST AUDIT</p><h2>In Chrome DevTools</h2><ol class="steps-list"><li>Open the page you want to test, then open DevTools.</li><li>Select the <strong>Lighthouse</strong> tab (or open it from the DevTools menu).</li><li>Choose the categories and device mode; select <strong>Analyze page load</strong>.</li><li>Review each finding, fix one issue at a time, and run the audit again.</li></ol><p class="small-note">Results vary with device, network, browser extensions, and page state. Treat recommendations as investigation prompts and test changes with real users and devices.</p></article>
+        </section>
+
+        <section class="page-section" id="page-tasks" data-page="tasks">
+          <div class="page-title-block"><p class="eyebrow">YOUR HANDS-ON CHECKLIST</p><h1>Practical tasks<span class="title-period">.</span></h1><p class="page-intro">Work through these exercises in Chrome. Your checklist progress is saved in this browser.</p></div>
+          <div class="task-progress-panel panel"><div><span class="eyebrow">TASK COMPLETION</span><strong id="task-page-count">0 of 8 complete</strong></div><div class="progress-track"><span id="tasks-progress-bar"></span></div><span class="task-percent" id="task-page-percent">0%</span></div>
+          <div class="task-list" id="task-list">
+            <label class="task-item"><input type="checkbox" data-task="inspect"><span class="task-check"></span><span class="task-copy"><strong>Inspect a live website</strong><small>Open a site, inspect its DOM, and try a temporary style change.</small></span><span class="task-tag">Elements</span></label>
+            <label class="task-item"><input type="checkbox" data-task="error"><span class="task-check"></span><span class="task-copy"><strong>Identify and debug a JavaScript error</strong><small>Use the Console to locate an error and verify your fix.</small></span><span class="task-tag">Console</span></label>
+            <label class="task-item"><input type="checkbox" data-task="requests"><span class="task-check"></span><span class="task-copy"><strong>Analyse at least 5 API requests</strong><small>Inspect request method, status, URL, and response data.</small></span><span class="task-tag">Network</span></label>
+            <label class="task-item"><input type="checkbox" data-task="breakpoints"><span class="task-check"></span><span class="task-copy"><strong>Debug using breakpoints</strong><small>Pause a script and inspect a variable and the call stack.</small></span><span class="task-tag">Sources</span></label>
+            <label class="task-item"><input type="checkbox" data-task="trace"><span class="task-check"></span><span class="task-copy"><strong>Record a performance trace</strong><small>Capture an interaction and identify one long task or rendering event.</small></span><span class="task-tag">Performance</span></label>
+            <label class="task-item"><input type="checkbox" data-task="storage"><span class="task-check"></span><span class="task-copy"><strong>Inspect cookies and browser storage</strong><small>Compare Local Storage, Session Storage, and a cookie in Application.</small></span><span class="task-tag">Application</span></label>
+            <label class="task-item"><input type="checkbox" data-task="lighthouse"><span class="task-check"></span><span class="task-copy"><strong>Run a Lighthouse audit</strong><small>Run an audit and choose one actionable recommendation.</small></span><span class="task-tag">Lighthouse</span></label>
+            <label class="task-item"><input type="checkbox" data-task="screenshots"><span class="task-check"></span><span class="task-copy"><strong>Capture screenshots of findings</strong><small>Save screenshots that support your documentation.</small></span><span class="task-tag">Documentation</span></label>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-documentation" data-page="documentation">
+          <div class="page-title-block page-title-row"><div><p class="eyebrow">REFLECT &amp; RECORD</p><h1>Documentation<span class="title-period">.</span></h1><p class="page-intro">Keep your observations and evidence together. Your notes are saved locally in this browser.</p></div><button class="button button-secondary" id="download-notes" type="button">↓ Export notes</button></div>
+          <form id="documentation-form" class="documentation-grid">
+            <label class="panel doc-field"><span class="field-label">What tools did you explore?</span><small>List the panels, tabs, or tools you used.</small><textarea name="tools" rows="4" placeholder="For example: Elements, Console, Network..."></textarea></label>
+            <label class="panel doc-field"><span class="field-label">What did you learn?</span><small>Write down a concept or technique that clicked.</small><textarea name="learned" rows="4" placeholder="I learned how to..."></textarea></label>
+            <label class="panel doc-field"><span class="field-label">Issues identified</span><small>Describe a bug, bottleneck, or warning you noticed.</small><textarea name="issues" rows="4" placeholder="I noticed..."></textarea></label>
+            <label class="panel doc-field"><span class="field-label">How did you debug the issues?</span><small>Record the steps you took and what changed.</small><textarea name="debugged" rows="4" placeholder="I reproduced the issue by..."></textarea></label>
+            <div class="panel screenshot-panel"><div><span class="field-label">Screenshots</span><small>Add image evidence for your findings. Images stay in this browser.</small></div><label class="button button-secondary upload-button" for="screenshot-upload">＋ Add screenshots<input id="screenshot-upload" type="file" accept="image/*" multiple></label><div id="screenshot-list" class="screenshot-list" aria-live="polite"></div></div>
+            <div class="doc-actions"><span class="storage-feedback" id="doc-save-status" aria-live="polite">Changes save automatically.</span><button class="button button-secondary" id="clear-documentation" type="button">Clear notes</button><button class="button button-primary" type="submit">Save notes</button></div>
+          </form>
+        </section>
+
+        <section class="page-section" id="page-other-tools" data-page="other-tools">
+          <div class="page-title-block"><p class="eyebrow">BEYOND THE BROWSER</p><h1>Other developer tools<span class="title-period">.</span></h1><p class="page-intro">A few more tools that work alongside DevTools throughout a developer's workflow.</p></div>
+          <div class="tool-grid">
+            <article class="panel tool-card"><span class="module-icon mod-blue">⚛</span><p class="eyebrow">BROWSER EXTENSION</p><h2>React Developer Tools</h2><p>Inspect a React component tree, explore props and state, and profile component rendering with the browser extension.</p><span class="tool-note">Useful when building React interfaces</span></article>
+            <article class="panel tool-card"><span class="module-icon mod-orange">↗</span><p class="eyebrow">API CLIENT</p><h2>Postman</h2><p>Send HTTP requests, inspect responses, organise API collections, and test endpoints outside of your browser UI.</p><span class="tool-note">Useful for exploring REST APIs</span></article>
+            <article class="panel tool-card"><span class="module-icon mod-purple">⌘</span><p class="eyebrow">EDITOR DEBUGGER</p><h2>VS Code Debugger</h2><p>Set breakpoints, inspect variables, and step through code in supported languages using editor debugging configurations.</p><span class="tool-note">Useful while writing and testing code</span></article>
+            <article class="panel tool-card"><span class="module-icon mod-green">⑂</span><p class="eyebrow">VERSION CONTROL</p><h2>Git &amp; GitHub</h2><p>Track changes with Git, collaborate through branches and pull requests, and host repositories on GitHub.</p><span class="tool-note">Useful for collaboration and history</span></article>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>DevTools Practical Lab</span><span>Built for learning · Progress stays on this device</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+</body>
+</html>
